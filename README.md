@@ -2,7 +2,7 @@
 
 # Batedor — varredura de portas
 
-[![Testes](https://github.com/NullVulp/network-port-scanner/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/network-port-scanner/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/network-port-scanner/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/network-port-scanner/actions/workflows/testes.yml)
 
 Mostra quais portas TCP estão abertas na **sua** rede e o que cada uma expõe. Varre um computador ou a rede inteira (até /24) e identifica o serviço pela apresentação que ele manda (SSH, HTTP, FTP, MySQL, TLS…). Para cada porta, explica o risco de deixá-la acessível e compara com a varredura anterior: "a 3389 abriu desde a semana passada".
 

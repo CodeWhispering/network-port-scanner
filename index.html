@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Batedor: varredura de portas TCP da sua rede, com identificação dos serviços, risco de cada porta e comparação com a varredura anterior." />
+    <meta name="theme-color" content="#06141a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Batedor — varredura de portas</title>
+  </head>
+  <body data-state="loading">
+    <header class="top">
+      <a class="brand" href="./"><img src="/favicon.svg" alt="" width="34" height="34" /><span>Batedor</span></a>
+      <p class="top__lead">Quais portas estão abertas na sua rede — e o que cada uma expõe.</p>
+      <p class="top__scope" id="scope-note"></p>
+    </header>
+
+    <div class="layout">
+      <aside class="side">
+        <form class="card form" id="form" novalidate>
+          <h2 class="card__title">Nova varredura</h2>
+          <label class="field">
+            <span class="field__label">Alvo</span>
+            <input id="f-alvo" class="mono" autocomplete="off" spellcheck="false" placeholder="192.168.0.10, servidor.local ou 192.168.0.0/24" required />
+            <span class="field__hint" id="alvo-hint">Um computador, um nome ou a rede inteira (até /24).</span>
+          </label>
+          <label class="field">
+            <span class="field__label">Portas</span>
+            <select id="f-preset"></select>
+          </label>
+          <label class="field" id="custom-wrap" hidden>
+            <span class="field__label">Quais portas</span>
+            <input id="f-portas" class="mono" autocomplete="off" spellcheck="false" placeholder="22,80,443,8000-8100" />
+          </label>
+          <p class="field__hint" id="portas-hint"></p>
+          <details class="advanced">
+            <summary>Ajustes</summary>
+            <div class="advanced__grid">
+              <label class="field"><span class="field__label">Espera por porta</span><span class="unit"><input id="f-timeout" type="number" min="100" max="10000" step="100" value="1000" /> ms</span></label>
+              <label class="field"><span class="field__label">Ao mesmo tempo</span><span class="unit"><input id="f-concorrencia" type="number" min="1" max="500" value="100" /> conexões</span></label>
+              <label class="check"><input type="checkbox" id="f-banners" checked /> Ler a apresentação dos serviços</label>
+              <label class="check"><input type="checkbox" id="f-descobrir" checked /> Em redes, descobrir os hosts antes</label>
+            </div>
+          </details>
+          <label class="check check--auth" id="auth-wrap" hidden><input type="checkbox" id="f-autorizado" /> <span>Tenho autorização por escrito do dono para testar este endereço público.</span></label>
+          <p class="form__error" id="form-error" role="alert" hidden></p>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary" id="start">Varrer</button>
+            <button type="button" class="btn" id="cancel" hidden>Cancelar</button>
+          </div>
+        </form>
+
+        <section class="card history">
+          <h2 class="card__title">Histórico</h2>
+          <ol class="history__list" id="history"></ol>
+        </section>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="empty" id="empty">
+          <div class="radar" aria-hidden="true"><span></span></div>
+          <h1>Comece por este computador</h1>
+          <p>Digite <button type="button" class="link" data-target="127.0.0.1">127.0.0.1</button> para ver o que está escutando aqui, ou o endereço da sua rede — por exemplo <code>192.168.0.0/24</code> — para achar todos os aparelhos.</p>
+          <p class="empty__fine">Varredura TCP "connect": uma conexão comum em cada porta, como faria um navegador. Só varra sistemas seus ou com autorização do dono.</p>
+        </section>
+
+        <section class="result" id="result" hidden>
+          <header class="result__head">
+            <div>
+              <h1 class="result__title" id="r-title"></h1>
+              <p class="result__meta" id="r-meta"></p>
+            </div>
+            <div class="result__actions" id="r-actions">
+              <a class="btn btn--small" id="r-csv" href="#" download>Relatório CSV</a>
+              <button type="button" class="btn btn--small" id="r-json">JSON</button>
+              <button type="button" class="btn btn--small btn--ghost" id="r-delete">Apagar</button>
+            </div>
+          </header>
+          <div class="progress" id="r-progress"><div class="progress__bar"><span id="r-bar"></span></div><p id="r-phase"></p></div>
+          <ul class="counts" id="r-counts"></ul>
+          <div class="diff" id="r-diff" hidden></div>
+          <div class="hosts" id="r-hosts" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="key" id="key-dialog">
+      <form method="dialog" id="key-form">
+        <h2>Chave de acesso</h2>
+        <p>Este Batedor está protegido. Informe a ADMIN_KEY configurada no servidor.</p>
+        <input type="password" id="key-input" autocomplete="off" required />
+        <p class="form__error" id="key-error" hidden></p>
+        <button class="btn btn--primary" type="submit">Entrar</button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
